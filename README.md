@@ -250,7 +250,7 @@ MPP-PRS+ requires the following inputs:
 
 #### Lassosum-TrueLD
 
-The master code for Lassosum is available at [Lassosum_master.py](./Scripts/Lassosum_master.py). Lassosum_master.py works with both continuous and binary traits. The script supports functionality with true LD (Lassosum-TrueLD) and without true LD (Lassosum-ExternalLD) for continuous traits and only with true LD for binary traits. A jupyter notebook based version of the Lassosum-TrueLD code is also available at [Lassosum_TrueLD.ipynb](./Scripts/Lassosum_TrueLD.ipynb).
+The master code for Lassosum (our implementation) is available at [Lassosum_master.py](./Scripts/Lassosum_master.py). Lassosum_master.py works with both continuous and binary traits. The script supports functionality with true LD (Lassosum-TrueLD) and without true LD (Lassosum-ExternalLD) for continuous traits and only with true LD for binary traits. A jupyter notebook based version of the Lassosum-TrueLD code is also available at [Lassosum_TrueLD.ipynb](./Scripts/Lassosum_TrueLD.ipynb).
 
 Lassosum-TrueLD works on a single population/anestry at a time and requires the following inputs:
 
@@ -289,7 +289,7 @@ MPP-PRS requires the following inputs:
 
 #### Lassosum-ExternalLD
 
-The code for Lassosum-ExternalLD can be found at [Lassosum_master.py](./Scripts/Lassosum_master.py) or at the Github repository of PROSPER (Lassosum2) ([Zhang et al., Nat. Comms., 2024](https://github.com/Jingning-Zhang/PROSPER)).
+The code for Lassosum-ExternalLD can be found at [Lassosum_master.py](./Scripts/Lassosum_master.py) (our implementation) or at the Github repository of PROSPER (Lassosum2) ([Zhang et al., Nat. Comms., 2024](https://github.com/Jingning-Zhang/PROSPER)).
 
 Lassosum-ExternalLD works on a single population/anestry at a time and requires the following inputs (A more detailed account of Lassosum2's code, input and output requirements can be found on [PROSPER's Github](https://github.com/Jingning-Zhang/PROSPER)):
 
