@@ -544,9 +544,13 @@ def doMPP(chr_num, L1_penalty, L2_penalty, args):
       
       if args.covTrain:
         Cov_train = processed_data['Cov_train']
-        temp_df = pd.concat([Y_tar_train[['Pheno']],Cov_train.iloc[:,2:]],axis=1)
-        model = ols('Pheno ~ .', data=temp_df).fit()
+        df_Y_train = pd.DataFrame({'Pheno': Y_tar_train})
+        temp_df = pd.concat([df_Y_train[['Pheno']],Cov_train.iloc[:,2:]],axis=1)
+        features = ' + '.join(temp_df.columns.difference(['Pheno']))
+        formula = f'Pheno ~ {features}'
+        model = ols(formula, data=temp_df).fit()
         temp_y_hat = model.predict(temp_df)
+        temp_y_hat = np.array(temp_y_hat, dtype=float)
         Y_tar_train = Y_tar_train - temp_y_hat
       
       Beta_hat_init = np.random.normal(0, 0.00000000001, len(tar_snps))
@@ -845,8 +849,11 @@ def doValidation(args):
             if args.covVal:
               Cov_val = pd.read_csv(args.covVal, delimiter='\t')
               temp_df = pd.concat([Y_tar_val[['Pheno']],Cov_val.iloc[:,2:]],axis=1)
-              model = ols('Pheno ~ .', data=temp_df).fit()
+              features = ' + '.join(temp_df.columns.difference(['Pheno']))
+              formula = f'Pheno ~ {features}'
+              model = ols(formula, data=temp_df).fit()
               temp_y_hat = model.predict(temp_df)
+              temp_y_hat = np.array(temp_y_hat, dtype=float)
               Y_tar_val = np.array(Y_tar_val['Pheno'], dtype=float) - temp_y_hat
             else:
               Y_tar_val = np.array(Y_tar_val['Pheno'], dtype=float)
@@ -894,8 +901,11 @@ def doValidation(args):
               if args.covVal:
                 Cov_val = pd.read_csv(args.covVal, delimiter='\t')
                 temp_df = pd.concat([Y_tar_val[['Pheno']],Cov_val.iloc[:,2:]],axis=1)
-                model = ols('Pheno ~ .', data=temp_df).fit()
+                features = ' + '.join(temp_df.columns.difference(['Pheno']))
+                formula = f'Pheno ~ {features}'
+                model = ols(formula, data=temp_df).fit()
                 temp_y_hat = model.predict(temp_df)
+                temp_y_hat = np.array(temp_y_hat, dtype=float)
                 Y_tar_val = np.array(Y_tar_val['Pheno'], dtype=float) - temp_y_hat
               else:
                 Y_tar_val = np.array(Y_tar_val['Pheno'], dtype=float)
