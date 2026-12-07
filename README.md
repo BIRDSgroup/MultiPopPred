@@ -30,7 +30,10 @@ You should have received a copy of the GNU Lesser General Public License along w
    ```
    git clone https://github.com/BIRDSgroup/MultiPopPred.git
    ```
-- Example data for running the scripts is made available here: [Link to example data](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQBLR4sk1b0bQKwGStjnr6W_AZUv78COHeU_neWaNOM_cVg?e=F0WnDB).
+- Example data for running the scripts is made available here:
+    - [Link to example data 1: Continuous Phenotype (without covariates)](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQBLR4sk1b0bQKwGStjnr6W_AZUv78COHeU_neWaNOM_cVg?e=F0WnDB)
+    - [Link to example data 2: Continuous Phenotype (with covariates)](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQDEheuQoZhES6tlc8sF5if4AT1s9UFrOVJ1TEgyznWS8Mc?e=hHQB5y)
+    - [Link to example data 3: Binary Phenotype (with covariates)](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQCiPrCsjm4US4tUFVCdXYGBAWHVwLaR0ffxRpHcOUx98OE?e=r3xhjA)
 - Hardware Requirements
   - MultiPopPred requires only a standard computer with enough RAM and CPU-cores to support the in-memory operations. 
 - Software Requirements
@@ -247,7 +250,7 @@ MPP-PRS+ requires the following inputs:
 
 #### Lassosum-TrueLD
 
-The code for Lassosum-TrueLD is available at [Lassosum_TrueLD.ipynb](./Scripts/Lassosum_TrueLD.ipynb)
+The master code for Lassosum is available at [Lassosum_master.py](./Scripts/Lassosum_master.py). Lassosum_master.py works with both continuous and binary traits. The script supports functionality with true LD (Lassosum-TrueLD) and without true LD (Lassosum-ExternalLD) for continuous traits and only with true LD for binary traits. A jupyter notebook based version of the Lassosum-TrueLD code is also available at [Lassosum_TrueLD.ipynb](./Scripts/Lassosum_TrueLD.ipynb).
 
 Lassosum-TrueLD works on a single population/anestry at a time and requires the following inputs:
 
@@ -269,8 +272,8 @@ The code for MPP-PRS is available at [MPP-PRS.ipynb](./Scripts/MPP-PRS.ipynb)
 
 MPP-PRS requires the following inputs:
 
-1. Outputs from Lassosum-ExtLD (or [Lassosum2 (Zhang et al., Nat. Comms., 2024)](https://github.com/Jingning-Zhang/PROSPER)) for each auxiliary population (and optionally the target population). The expected input format for MPP-PRS is the same as MPP-PRS+.
-   (A detailed account of the code, input and output requirements for Lassosum-ExtLD are provided later in this section)
+1. Outputs from Lassosum-ExternalLD ([Lassosum_master.py](./Scripts/Lassosum_master.py) or [Lassosum2 (Zhang et al., Nat. Comms., 2024)](https://github.com/Jingning-Zhang/PROSPER)) for each auxiliary population (and optionally the target population). The expected input format for MPP-PRS is the same as MPP-PRS+.
+   (A detailed account of the code, input and output requirements for Lassosum-ExternalLD are provided later in this section)
    
 2. Target Population's Genotype files for training, validation and testing datasets in [PLINK's](https://www.cog-genomics.org/plink/) bed/bim/fam format.
    
@@ -284,11 +287,11 @@ MPP-PRS requires the following inputs:
    
 4. A L1 penalty value.
 
-#### Lassosum-ExtLD
+#### Lassosum-ExternalLD
 
-The code for Lassosum-ExtLD (or Lassosum2) can be found at the Github repository of PROSPER ([Zhang et al., Nat. Comms., 2024](https://github.com/Jingning-Zhang/PROSPER)).
+The code for Lassosum-ExternalLD can be found at [Lassosum_master.py](./Scripts/Lassosum_master.py) or at the Github repository of PROSPER (Lassosum2) ([Zhang et al., Nat. Comms., 2024](https://github.com/Jingning-Zhang/PROSPER)).
 
-Lassosum-ExtLD works on a single population/anestry at a time and requires the following inputs (A more detailed account of Lassosum2's code, input and output requirements can be found on [PROSPER's Github](https://github.com/Jingning-Zhang/PROSPER)):
+Lassosum-ExternalLD works on a single population/anestry at a time and requires the following inputs (A more detailed account of Lassosum2's code, input and output requirements can be found on [PROSPER's Github](https://github.com/Jingning-Zhang/PROSPER)):
 
 1. The population in consideration's GWAS summary statistics
    
@@ -377,7 +380,7 @@ Here ```BETA``` represents the improved effect size estimates of SNPs present in
 
 ### Running MultiPopPred with example data
 
-To run MultiPopPred on the provided [example data](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQBLR4sk1b0bQKwGStjnr6W_AZUv78COHeU_neWaNOM_cVg?e=lxaUxv), the following steps need to be followed:
+To run MultiPopPred on the provided example datasets ([example data 1](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQBLR4sk1b0bQKwGStjnr6W_AZUv78COHeU_neWaNOM_cVg?e=lxaUxv), [example data 2](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQDEheuQoZhES6tlc8sF5if4AT1s9UFrOVJ1TEgyznWS8Mc?e=cybUc9), [example data 3](https://1drv.ms/u/c/1d2cade3bfb64a9a/IQCiPrCsjm4US4tUFVCdXYGBAWHVwLaR0ffxRpHcOUx98OE?e=557G3M)), the following steps need to be followed:
 
 1. Download example_data_updated.zip (~66 Mb) from the link given above and decompress it using
    ```
@@ -405,6 +408,8 @@ python MPP_master.py \
 ```
 
 Typical expected runtime on a "normal" desktop computer is ~1-3 seconds for each of the five versions of MultiPopPred applied to the provided example data, for a given single hyperparameter configuration.
+
+4. Similar steps should be followed for example datasets 2 and 3. The commands and expected outputs for the respective example datasets have also been provided within the zip files.
 
 ## Section 4: Data Availability and Reproducibility
 
@@ -444,6 +449,7 @@ Real-world eigen-decomposed SAS LD Matrices are available through the following 
   - The corresponding data and code scripts should be placed in the same directory.
   - The PATH variables to load data should be modified appropriately in the code script.
   - The code script should be run from start to finish with no further intervention.
+  - Code for reproducing the supplementary figures from final results are available in [Supplementary Figures](<./Figures/Supplementary Figures>).
 
 ### Reproducibility - Level 2: Reproducing Final Results from Raw Outputs
 
@@ -472,9 +478,9 @@ Real-world eigen-decomposed SAS LD Matrices are available through the following 
 - Instructions to extend the same to other/all simulation configurations is included within the code.
 
 ## Section 5: MultiPopPred - five versions
-The code for five versions of MultiPopPred, as illustrated in the figure below, are provided in [Scripts](./Scripts).
+The code for five versions of MultiPopPred, as illustrated in the figure below, are provided in MPP_master.py as well as [Scripts](./Scripts).
 
-![Methodology Overview](https://github.com/BIRDSgroup/MultiPopPred/blob/main/Figures/Plots/method_github.png)
+[View Methodology Overview](./Figures/Plots/Figure_1.pdf)
 
 ## Section 6: Support
 
